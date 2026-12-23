@@ -6,7 +6,7 @@
     "phone": "+1-510-714-8449",
     "website": "https://th4tkh13m.github.io/",
     "location": {
-      "city": "Newark",
+      "city": "Harrison",
       "region": "New Jersey",
       "countryCode": "US"
     },
@@ -26,7 +26,7 @@
       "institution": "New Jersey Institute of Technology",
       "area": "Data Science",
       "studyType": "Ph.D.",
-      "startDate": "2024-08",
+      "startDate": "2024-09",
       "endDate": "Present",
       "status": "in progress",
       "department": "Data Science Department",
@@ -44,9 +44,10 @@
       "topics": ["LLMs", "VLMs", "post-training", "agentic systems", "AI for software engineering", "security", "privacy"],
       "projects": [
         {
-          "name": "RL for Multimodal Reasoning",
+          "name": "Recursive Improving Agent's Harness",
           "highlights": [
-            "Designed reinforcement learning experiments to improve VLM math problem solving, yielding gains across math, science, and general reasoning tasks"
+            "Designed AlphaAgents, a recursive improving optimization system that enhances the harness of agentic systems",
+            "Preliminary results show that AlphaAgents can improve the performance of GUI agents from being unable to complete tasks to a 45% success rate"
           ]
         },
         {
@@ -83,11 +84,11 @@
       "topics": ["Vision-Language Models", "Agentic Systems"],
       "projects": [
         {
-          "name": "Mobile Agentic Systems",
+          "name": "Personalized Mobile Agent",
           "status": "in progress",
           "highlights": [
-            "Co-designed an agentic system that leverages VLMs to predict and perform user intentions on mobile devices",
-            "Developed an end-to-end mobile application to collect real-world usage data"
+            "Designed a self-improving VLM-based mobile agent that personalizes actions from historical user data using test-time RL",
+            "Built a mobile application to collect and evaluate real-world interaction data"
           ]
         }
       ]
@@ -114,19 +115,19 @@
   "publications": [
     {
       "name": "VRPO: Policy Optimization for Functionality-Preserving Automated Vulnerability Repair",
-      "publisher": "Under review at EMNLP 2026",
+      "publisher": "Under review",
       "releaseDate": "2026",
       "summary": "Ton, Khiem* and Phan, NhatHai."
     },
     {
       "name": "NOIR: Privacy-Preserving Generation of Code with Open-Source LLMs",
-      "publisher": "Proceedings of the 35th USENIX Security Symposium, USENIX Security '26",
+      "publisher": "Proceedings of the 35th USENIX Security Symposium, USENIX Security '26 (Runner-Up Distinguished Paper Award)",
       "releaseDate": "2026",
       "summary": "Nguyen*, Khoa and Ton, Khiem* and Phan, NhatHai and Khalil, Issa and Tran, Khang and Borcea, Cristian and Jin, Ruoming and Khreishah, Abdallah and Thai, My T."
     },
     {
-      "name": "SGCode: A Flexible Prompt-Optimizing System for Secure Generation of Code",
-      "publisher": "Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security, CCS '24",
+      "name": "Demo: SGCode: A Flexible Prompt-Optimizing System for Secure Generation of Code",
+      "publisher": "Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security, CCS '24, Poster and Demo Track",
       "releaseDate": "2024",
       "url": "http://3.131.141.63:8501/",
       "summary": "Ton, Khiem* and Nguyen*, Nhi and Nazzal, Mahmoud and Khreishah, Abdallah and Borcea, Cristian and Phan, NhatHai and Jin, Ruoming and Khalil, Issa and Shen, Yelong. DOI: 10.1145/3658644.3691367"
@@ -160,6 +161,14 @@
         "Built an NLP pipeline to automatically crawl Danish news articles and extract named entities, serving as the core data source for trend analysis products"
       ],
       "technologies": ["Supabase", "Python", "OpenAI API", "Huggingface Transformers", "FastAPI", "spaCy"]
+    }
+  ],
+  "offers": [
+    {
+      "title": "Applied Scientist Internship Offer, AI/AGI Security Team",
+      "awarder": "Amazon",
+      "date": "Sep – Dec 2026",
+      "summary": "Offer accepted; pre-start onboarding initiated."
     }
   ],
   "teaching": [
