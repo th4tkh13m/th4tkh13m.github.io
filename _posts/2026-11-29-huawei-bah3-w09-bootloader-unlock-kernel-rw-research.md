@@ -7,6 +7,7 @@ tags: security research kernel bootloader huawei arm64
 categories: security-research
 giscus_comments: true
 related_posts: false
+citation: true
 toc:
   beginning: true
 mermaid:
