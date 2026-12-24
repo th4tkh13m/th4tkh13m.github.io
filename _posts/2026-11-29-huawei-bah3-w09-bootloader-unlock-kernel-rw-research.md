@@ -5,7 +5,7 @@ date: 2026-11-29 12:00:00
 description: "A detailed field report from 338 commits of research on a Huawei BAH3-W09 (Kirin 810) tablet: DirtyFrag code execution, 36 closed kernel/policy candidates, runtime GhostLock/TCP/XFRM probes, the pre-kernel bootloader trust boundary, and a native Debian userspace."
 tags: security research kernel bootloader huawei arm64
 categories: security-research
-giscus_comments: true
+giscus_comments: false
 related_posts: false
 citation: true
 toc:
@@ -15,12 +15,7 @@ mermaid:
   zoomable: false
 ---
 
-**Report date: 2026-11-29** — the date of the newest committed research artifact
-(`research/evidence/lsprivilege-20261129/FINDINGS.md`). Source record: an internal
-research workspace (`Unlock-Huawei`, commit `3368a58`, 338 commits between
-2026-11-11 and 2026-11-29, 140 research documents, 86 evidence directories,
-7,641 tracked files, 131 exploit source files). All artifact paths below are
-relative to that workspace.
+**Report date: 2026-11-29** — the date of the newest research artifact. Source record: a private research workspace (338 commits between 2026-11-11 and 2026-11-29, 140 research documents, 86 evidence directories, 7,641 tracked files, 131 exploit source files).
 
 This is an end-to-end technical report: what was tried, how each method worked,
 what the device actually does in the relevant kernel paths, and what each result
@@ -109,17 +104,17 @@ The short version: **the wall held, and the campaign mapped every brick.**
 
 ### What was proven vs. what was not
 
-| Claim                                                                            | Status                        | Evidence anchor                                         |
-| -------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------- |
-| DirtyFrag page-cache write gives code execution in `init`/`netd`/`system_server` | **Demonstrated**              | `research/engagement-final-summary.md` §2.2, §6.1       |
-| Persistent uid-0 shell (`u:r:shell:s0`, uid 0, all caps in `CapEff`)             | **Demonstrated**              | live sessions; `device-facts.txt`                       |
-| Kernel read/write primitive                                                      | **Not achieved**              | ledger §3; summary §6.1                                 |
-| Bootloader unlock                                                                | **Not achieved**              | `evidence/unlock-report-20261101.md`                    |
-| TCP UAF reachability (D1+D2)                                                     | **Demonstrated**, no exploit  | `research/cve-reachability-20261118.md`                 |
-| GhostLock read-side UAF (forged waiter consumption)                              | **Demonstrated**, no write    | `research/analysis/ghostlock-20261118/*`                |
-| XFRM device-lifetime UAF                                                         | **Built & run; no trigger**   | `research/evidence/xfrm-*-20261119/20/*`                |
-| Kernel R/W is needed for unlock                                                  | **No** — unlock is pre-kernel | `research/analysis/bootloader-trust-20261119/REPORT.md` |
-| Native Debian userspace with apt + SSH                                           | **Demonstrated**              | `research/evidence/debian-native-20261119/README.md`    |
+| Claim                                                                            | Status                        | Evidence anchor                                 |
+| -------------------------------------------------------------------------------- | ----------------------------- | ----------------------------------------------- |
+| DirtyFrag page-cache write gives code execution in `init`/`netd`/`system_server` | **Demonstrated**              | engagement final summary (§2.2, §6.1)           |
+| Persistent uid-0 shell (`u:r:shell:s0`, uid 0, all caps in `CapEff`)             | **Demonstrated**              | live sessions; device facts                     |
+| Kernel read/write primitive                                                      | **Not achieved**              | ledger §3; summary §6.1                         |
+| Bootloader unlock                                                                | **Not achieved**              | unlock assessment (2026-11-01)                  |
+| TCP UAF reachability (D1+D2)                                                     | **Demonstrated**, no exploit  | CVE reachability analysis (2026-11-18)          |
+| GhostLock read-side UAF (forged waiter consumption)                              | **Demonstrated**, no write    | GhostLock analysis (2026-11-18)                 |
+| XFRM device-lifetime UAF                                                         | **Built & run; no trigger**   | XFRM probes (2026-11-19 / 2026-11-20)           |
+| Kernel R/W is needed for unlock                                                  | **No** — unlock is pre-kernel | bootloader trust analysis (2026-11-19)          |
+| Native Debian userspace with apt + SSH                                           | **Demonstrated**              | native Debian setup & verification (2026-11-19) |
 
 ---
 
@@ -338,7 +333,7 @@ source-version inference.**
 `git log --date=short`, long subjects shortened with `…`):
 
 ```text
-2026-11-11 3fa51a7  Unlock-Huawei: BAH3-W09 research workspace (bootloader unlock routes, kernel R/W verdicts, HKIP endgame, tooling)
+2026-11-11 3fa51a7  BAH3-W09 research workspace (bootloader unlock routes, kernel R/W verdicts, HKIP endgame, tooling)
 2026-11-12 af77253  Stage B PASSED: compat SET_REPLACE alive, kernel vanilla — CVE-2021-22555 GO
 2026-11-13 e86cdb6  Stage C CLOSED: CVE-2021-22555 absent on device (binary ground truth: no pad memset, memcpy bounded); kernel Image symbol/disasm capability established
 2026-11-13 54e0daf  Mali triage: /dev/mali0 open from app domain; CVE-2021-39793 absent (device has post-fix two-bit write test)
@@ -441,9 +436,8 @@ SysV IPC, no nft set types, no `cls_route`, no `SECURITY_SELINUX_DEVELOP`, etc.)
 
 Late in the campaign the remaining surface was handed to a structured,
 adversarial re-audit campaign (fixed brief: _find the reachable path, or prove
-there is none_). It produced ~11,000 lines across 15 documents (including the
-865-line `ab04-get-cfg-deep-audit.md` and the 1,215-line
-`cve-2022-22252-set-reaudit.md`). Its most important output was not only new
+there is none_). It produced ~11,000 lines across 15 documents (including an
+865-line `ab04_get_cfg` deep audit and a 1,215-line `CVE-2022-22252` re-audit). Its most important output was not only new
 negatives but the **retraction of headline claims**:
 
 | Claim                                                                                                                      | Correction                                                                                                                                                                     |
@@ -600,7 +594,7 @@ permissions. `getenforce` says `Enforcing`; there is no permissive domain.
 
 Before the kernel campaign, a complete read/write path to NV items and OEMINFO
 existed through the init-domain `@dfcmd2` proxy (an `oeminfo_nvm` relay). With
-it, the following were tested and logged in `evidence/unlock-report-20261101.md`:
+it, the following were tested and logged in the unlock assessment:
 
 1. **NV item `FBLOCK` (id `0x138`)**: `/dev/block/mmcblk0p8` (`nvme`) holds 7
    copies at `0x20000` intervals. The NV ABI is
@@ -962,7 +956,7 @@ the 1000-byte `libbase` blob budget.
 - `ip_options_build` only **reads** the freed bytes into a fresh skb. There is
   no write into the freed object, and the fragment-memset branch is dead
   (`is_frag=0`; both memsets skipped at `0x99acb78`).
-- The post-`kfree` allocation graph was audited (`ALLOC-GRAPH.md`): after the
+- The post-`kfree` allocation graph was audited: after the
   `kfree`, only frees/accounting follow (`__call_rcu` ×2, `cgroup_sk_free`,
   `mem_cgroup_sk_free`, SELinux hooks, `module_put`, `iput`,
   `eventpoll_release_file`) — **no `kmalloc`/`kzalloc` in the window**. With no
@@ -1070,7 +1064,7 @@ prefix trimmed at the timestamp):
 ```
 
 And the waiter-task stack dump from the same run
-(`research/evidence/waiter-readback-20261119/FINDINGS.md`), showing the stamped
+(2026-11-19 waiter-readback probe), showing the stamped
 `prio` marker actually present on the waiter's kernel stack:
 
 ```text
@@ -1232,7 +1226,7 @@ XfrmOutBundleCheckError 0
 XfrmOutNoStates         0
 ```
 
-From the single-teardown safe oracle (`xfrm-safe-oracle-20261119T041426Z/REPORT.md`):
+From the single-teardown safe oracle (2026-11-19):
 
 ```text
 04:15:20.625 errno flip #1 -> 0 (null)                 <-- BASELINE: send succeeds
@@ -1241,8 +1235,7 @@ From the single-teardown safe oracle (`xfrm-safe-oracle-20261119T041426Z/REPORT.
 "After teardown: only flip to 101 (ENETUNREACH), no 19/ENODEV, no other value."
 ```
 
-From the two 2026-11-20 runs (`xfrm-persistent-route-20261120/REPORT.md`,
-`xfrm-tunbound-transform-20261120/REPORT.md`):
+From the two 2026-11-20 runs (persistent-route and tunbound-transform):
 
 ```text
 [persistent dummy0 route + separate tun cycle]
@@ -1364,7 +1357,7 @@ BPF payload in that domain (no exec of attacker code except `/system/bin/bpfload
 A custom init-domain payload (`initprobe.S`, 333 B, 0 relocations) called six
 classic enablers and wrote raw results. **Every one returned `-38` = `ENOSYS`**
 — and this was the same in the `init` domain, not just the shell. The payload
-(`research/evidence/init-syscall-probe-20261120/FINDINGS.md`) decoded the
+(2026-11-20 `init` syscall probe) decoded the
 48-byte output file:
 
 ```text
@@ -1431,7 +1424,7 @@ bootloader unlock.
 
 ### 12.3 The hardware route, and its software-unanswerable gate
 
-From the bootloader-routes research (`research/bootloader/bootloader-routes-20261110.md`):
+From the bootloader-routes analysis:
 
 1. Short the **test point** at boot → BootROM exposes USB Download Mode,
    enumerating as `Huawei USB COM 1.0` (VID `12D1`, PID `3609`).
@@ -1689,7 +1682,7 @@ locked/production path; treat a kernel panic as recoverable (reboot +
 unlock or kernel R/W. The two historical exceptions are the 2026-11-01
 plaintext NV/oeminfo experiments (backed up; the bootloader stayed locked) and
 the 2026-11-02 TEE-probe status words written to `misc` scratch offsets
-`0x1000`/`0x1010` (documented in `evidence/unlock-report-20261101.md`).
+`0x1000`/`0x1010` (documented in the unlock assessment).
 
 ---
 
@@ -1722,27 +1715,27 @@ the 2026-11-02 TEE-probe status words written to `misc` scratch offsets
 
 ## Appendix A — Evidence map
 
-| Area                             | Primary artifacts                                                                                                                                                                                                                                                                                                                        |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Main candidate ledger & closures | `research/engagement-final-summary.md`; `research/kernel-rw-candidates-20261110.md` (§1–§6.68)                                                                                                                                                                                                                                           |
-| Retractions & corrections        | `research/engagement-final-summary.md` §4; `research/ab04-get-cfg-deep-audit.md`; `research/fdleak-collect-report-audit.md`; `research/cve-2022-22252-set-reaudit.md`                                                                                                                                                                    |
-| Anti-audit campaign (15 docs)    | `research/hilogd-binary-audit.md`, `hilogd-powerlogd-audit.md`, `hcfgk-full-family-audit.md`, `logserver-adjacent-audit.md`, `faultlogger-ontransact-dataflow.md`, `hiview-parser-audit.md`, `logtask-filter-trace.md`, `dubaid-memfd-audit.md`, `system-app-delivery-audit.md`, `xcollie-get-stack-audit.md`, `selinux-bypass-audit.md` |
-| DirtyFrag / root chain           | `research/hiview-splice-playbook.md`; `research/findings.md`; `research/exploit/README.md`; `evidence/unlock-report-20261101.md`; `scripts/get-root.sh`; `exploit/racer.c`, `exploit/dflibbase.c`, `exploit/initpayload*.S`                                                                                                              |
-| Bootloader/TEE architecture      | `research/analysis/bootloader-trust-20261119/REPORT.md`; `research/bootloader/bootloader-routes-20261110.md`; `research/bootloader/taszk-hexacon2022-kirin.pdf`; `research/artifacts/device-facts.txt`                                                                                                                                   |
-| TCP UAF                          | `research/cve-reachability-20261118.md`; `research/analysis/tcp-g4-review-20261118/REPORT.md` + `ALLOC-GRAPH.md`; `research/evidence/d2-rr11-20261118T194050Z/`                                                                                                                                                                          |
-| GhostLock                        | `research/analysis/ghostlock-20261118/` (FINDINGS, GEOMETRY, RUNTIME-CONDITIONS, WRITE-FEASIBILITY, WRITE-TARGET, LEAK routes); `research/evidence/ghostlock-*`, `mapped-lock-run-*`, `waiter-readback-*`, `x24-fault-*`                                                                                                                 |
-| XFRM                             | `research/cve-2026-xfrm-applicability.md`; `research/analysis/xfrm-reconcile-20261118/`; `research/evidence/xfrm-*-20261119/` and `...-20261120/`; `exploit/xfrmoracle/`                                                                                                                                                                 |
-| KASLR / read oracles             | `research/analysis/kaslr-leak-20261119/LEAK-SURFACE.md`; `research/evidence/lmkwp-20261116/`; `research/iowp-oob-decode.md`; `research/write-hunt-campaign-20261116.md`                                                                                                                                                                  |
-| Init/BTF/BPF probes              | `research/evidence/init-syscall-probe-20261120/FINDINGS.md`; `research/evidence/bpfloader-transition-20261120/FINDINGS.md`; `research/evidence/chroot-init-20261122/FINDINGS.md`                                                                                                                                                         |
-| Native Debian                    | `research/evidence/debian-native-20261119/README.md`; `research/evidence/debian-native-20261119/apt-config/*`, `.../ssh/*`; `scripts/debian-net.sh`, `scripts/debian-ssh.sh`                                                                                                                                                             |
-| Runtime evaluations              | `research/evidence/shroot-20261121/FINDINGS.md`; `research/evidence/lsprivilege-20261129/FINDINGS.md`                                                                                                                                                                                                                                    |
-| Device facts/policy              | `research/artifacts/device-facts.txt`; `research/policy/plat_sepolicy.cil`, `vendor_sepolicy.cil`, `plat_pub_versioned.cil`; `research/kernel/config.gz`, `cmdline.txt`                                                                                                                                                                  |
+| Area                             | Primary artifacts                                                                                                                                               |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Main candidate ledger & closures | Engagement final summary and kernel R/W candidate ledger (§1–§6.68)                                                                                             |
+| Retractions & corrections        | Engagement final summary §4; `ab04_get_cfg` deep audit; `fdleak_collect_report` audit; `CVE-2022-22252` re-audit                                                |
+| Anti-audit campaign (15 docs)    | Audits of `hilogd`, `powerlogd`, `hcfgk`, `logserver`, `faultlogger`, `hiview`, `logtask`, `dubaid`, `system_app`, `xcollie`, and SELinux bypasses              |
+| DirtyFrag / root chain           | `hiview` splice playbook; DirtyFrag findings; unlock assessment; `scripts/get-root.sh`; `exploit/racer.c`, `exploit/dflibbase.c`, `exploit/initpayload*.S`      |
+| Bootloader/TEE architecture      | Bootloader trust analysis (2026-11-19); bootloader routes analysis (2026-11-10); `taszk-hexacon2022-kirin.pdf`; `device-facts.txt`                              |
+| TCP UAF                          | CVE reachability analysis (2026-11-18); TCP G4 review & allocation graph (2026-11-18); D2 RR11 capture                                                          |
+| GhostLock                        | GhostLock analysis (2026-11-18: findings, geometry, runtime conditions, write feasibility, write target, leak routes); mapped-lock, waiter-readback, x24 probes |
+| XFRM                             | CVE-2026-xfrm applicability; XFRM reconciliation (2026-11-18); 2026-11-19/20 XFRM probe runs; `exploit/xfrmoracle/`                                             |
+| KASLR / read oracles             | KASLR leak surface analysis (2026-11-19); `lmkwp` probe (2026-11-16); `iowp` OOB decode; write-hunt campaign (2026-11-16)                                       |
+| Init/BTF/BPF probes              | `init` syscall probe, `bpfloader` transition probe (2026-11-20); `chroot` `init` probe (2026-11-22)                                                             |
+| Native Debian                    | Native Debian setup (2026-11-19); `apt-config/*`, `ssh/*`; `scripts/debian-net.sh`, `scripts/debian-ssh.sh`                                                     |
+| Runtime evaluations              | `shroot` evaluation (2026-11-21); `lsprivilege` evaluation (2026-11-29)                                                                                         |
+| Device facts/policy              | `device-facts.txt`; `plat_sepolicy.cil`, `vendor_sepolicy.cil`, `plat_pub_versioned.cil`; `config.gz`, `cmdline.txt`                                            |
 
 ---
 
 ## Appendix B — Additional verbatim evidence
 
-### B.1 Boot image parse (`research/analysis/bootloader-trust-20261119/REPORT.md` §1)
+### B.1 Boot image parse
 
 ```text
 boot.img               26,214,400 B (25 MiB), magic "ANDROID!", boot image header v0
@@ -1781,7 +1774,7 @@ Note line 14163 is the entire file-permission set for `shell` on
 `link("status", "status-old")` fail and required `linkshim`/`debian-shim`.
 Line 14164 is the _only_ `execute` grant on that label (to `shell` alone).
 
-### B.3 Logserver-child probe markers (`research/evidence/lmkwp-20261116/NOTES.md` §3a)
+### B.3 Logserver-child probe markers
 
 A 70-byte marker written by the logserver `popen` child (`shshim24`, dyn=Y):
 
@@ -1921,4 +1914,4 @@ in the patcher report).
 
 ---
 
-_Report date: 2026-11-29 (latest artifact `research/evidence/lsprivilege-20261129/FINDINGS.md`). Research workspace: 338 commits, 2026-11-11 → 2026-11-29. No kernel R/W and no bootloader unlock were obtained; the device remained locked and recovered from every probe. Personal identifiers redacted as noted at the top._
+_Report date: 2026-11-29. Research workspace: 338 commits, 2026-11-11 → 2026-11-29. No kernel R/W and no bootloader unlock were obtained; the device remained locked and recovered from every probe. Personal identifiers redacted as noted at the top._
