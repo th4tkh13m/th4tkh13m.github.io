@@ -24,7 +24,7 @@ relative to that workspace.
 This is an end-to-end technical report: what was tried, how each method worked,
 what the device actually does in the relevant kernel paths, and what each result
 means. It is deliberately as complete about the **negative** results as the
-positive ones — on a fully patched, verified-boot device, proving *why* a route
+positive ones — on a fully patched, verified-boot device, proving _why_ a route
 fails turns out to be most of the work.
 
 **Log conventions.** Unless stated otherwise, quoted logs, register dumps and
@@ -46,7 +46,7 @@ offsets, hash values) are retained.
 ### Document control
 
 | Field | Value |
-|---|---|
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Document type | Technical report — hardware/software security assessment |
 | Report date | 2026-11-29 (matches the newest research artifact) |
 | Version | 1.0 |
@@ -93,7 +93,7 @@ But the work produced a substantial, independently re-audited record:
     VpnService device-teardown lever was built and run four ways; **no**
     `-ENODEV`/bundle-error signature was ever observed.
 - **The bootloader trust boundary was separated from kernel R/W**: the unlock
-  decision is an RSA-signed RDLOCK verified *before the kernel exists*. Kernel
+  decision is an RSA-signed RDLOCK verified _before the kernel exists_. Kernel
   R/W would **not** unlock this bootloader. The realistic unlock route is the
   physical BootROM/xmodem chain (test point + resistive "Harmony TP" cable +
   Windows host), which requires hardware access.
@@ -109,7 +109,7 @@ The short version: **the wall held, and the campaign mapped every brick.**
 ### What was proven vs. what was not
 
 | Claim | Status | Evidence anchor |
-|---|---|---|
+| -------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------- |
 | DirtyFrag page-cache write gives code execution in `init`/`netd`/`system_server` | **Demonstrated** | `research/engagement-final-summary.md` §2.2, §6.1 |
 | Persistent uid-0 shell (`u:r:shell:s0`, uid 0, all caps in `CapEff`) | **Demonstrated** | live sessions; `device-facts.txt` |
 | Kernel read/write primitive | **Not achieved** | ledger §3; summary §6.1 |
@@ -129,7 +129,7 @@ The short version: **the wall held, and the campaign mapped every brick.**
 **Hardware / firmware**
 
 | Item | Value |
-|---|---|
+| ---------------------- | ------------------------------------------------------------------------------------- |
 | Model | HUAWEI MatePad 10.4, `BAH3-W09`, product name `BAH3-W09NM` |
 | SoC / board | Kirin 810 (`ro.board.platform=orlando`, `androidboot.hardware=kirin810`) |
 | OS | Android 10, EMUI (`EmotionUI_12.0.0`), display build `BAH3-W09 2.0.0.280(C636E1R1P1)` |
@@ -141,7 +141,7 @@ The short version: **the wall held, and the campaign mapped every brick.**
 **Lock / verified boot state**
 
 | Property / command line | Value |
-|---|---|
+| --------------------------------- | ------------------------------------------------------- |
 | `ro.boot.vbmeta.device_state` | `locked` |
 | `ro.boot.verifiedbootstate` | `green` |
 | `ro.boot.veritymode` | `enforcing` |
@@ -157,7 +157,7 @@ The short version: **the wall held, and the campaign mapped every brick.**
 **Partitions of interest**
 
 | by-name | device | size | role in the trust chain |
-|---|---|---|---|
+| ---------------- | ------------ | ------- | -------------------------------------------- |
 | `frp` | `mmcblk0p1` | 512 KiB | factory reset protection |
 | `oeminfo` | `mmcblk0p10` | 96 MiB | plaintext records + RDLOCK signature storage |
 | `secure_storage` | `mmcblk0p11` | 32 MiB | TEE-sealed blobs (not plaintext keys) |
@@ -246,12 +246,12 @@ BootROM (LPMCU)  →  xloader (signed + encrypted)  →  fastboot/BL2
        →  TEE / HHEE (hypervisor, EL2/EL3)  →  kernel (EL1)  →  Android
 ```
 
-- **xloader** on Kirin 810 is signed *and encrypted*; the decryption key is
+- **xloader** on Kirin 810 is signed _and encrypted_; the decryption key is
   reachable only through the crypto engine (not in fuses). TASZK's Hexacon 2022
   work showed this, and that the BootROM USB/xmodem path can be exploited
   blindly — but that is a hardware-and-firmware path (bootROM USB download
   mode), not something reachable from a running OS.
-- **Verified boot (AVB 1.1)** verifies the `boot`/`vbmeta` descriptors *and*
+- **Verified boot (AVB 1.1)** verifies the `boot`/`vbmeta` descriptors _and_
   the signature appended to `boot.img` against Huawei's public key **before the
   kernel starts**. A modified boot image produces an invalid signature and
   `invalidate_on_error=yes` → no boot, not an unlock.
@@ -291,7 +291,7 @@ question into a grep. The decisive patterns:
   (`(allow init bpfloader (process (transition)))` at `plat_sepolicy.cil:18607`)
   — relevant to §11 because `bpfloader` is the only domain with BPF program-load
   rights (`(allow bpfloader self (bpf (map_create map_read map_write prog_load
-  prog_run)))`, `:17460`).
+prog_run)))`, `:17460`).
 - **`link` is not granted** on `shell_data_file` (it is on the "allowed" list
   only via `unlink`/`rename`/`create`, but not `link`), a corner that later
   breaks `dpkg` (see §13).
@@ -309,14 +309,14 @@ question into a grep. The decisive patterns:
 Commit count by date (from `git log --date=short`):
 
 | Date | Commits | Milestone |
-|---|---:|---|
+| ---------- | ------: | ---------------------------------------------------------------------------------------------------- |
 | 2026-11-01 | — | First bootloader-unlock attempts (NV/oeminfo/fastbootd/TEE); unchanged lock |
 | 2026-11-02 | — | TEE/SELinux reachability write-up; "no runtime policy change" proof |
 | 2026-11-11 | 2 | Workspace seeded; initial CVE-2021-22555 **"Stage B PASSED — GO"** hypothesis (later disproved) |
 | 2026-11-12 | 8 | Symbol/CFI evidence stage; early probes |
 | 2026-11-13 | 56 | Root chain + CVE triage sprint; DirtyFrag delivery |
 | 2026-11-15 | 41 | Kernel candidate closures (Mali, x_tables, nft, etc.) |
-| 2026-11-16 | 95 | Consolidation: *Engagement final summary* (128 commits at that point) |
+| 2026-11-16 | 95 | Consolidation: _Engagement final summary_ (128 commits at that point) |
 | 2026-11-17 | 27 | TCP/UAF thread; libbase/hiview work |
 | 2026-11-18 | 79 | TCP UAF G3 D1/D2; GhostLock oracle; XFRM design; policy audits |
 | 2026-11-19 | 18 | GhostLock oracle positive + write-feasibility; strategy shift to vendor/bootloader; native Debian v1 |
@@ -439,14 +439,14 @@ SysV IPC, no nft set types, no `cls_route`, no `SECURITY_SELINUX_DEVELOP`, etc.)
 ### 4.4 Adversarial re-audit and an explicit corrections ledger
 
 Late in the campaign the remaining surface was handed to a structured,
-adversarial re-audit campaign (fixed brief: *find the reachable path, or prove
-there is none*). It produced ~11,000 lines across 15 documents (including the
+adversarial re-audit campaign (fixed brief: _find the reachable path, or prove
+there is none_). It produced ~11,000 lines across 15 documents (including the
 865-line `ab04-get-cfg-deep-audit.md` and the 1,215-line
 `cve-2022-22252-set-reaudit.md`). Its most important output was not only new
 negatives but the **retraction of headline claims**:
 
 | Claim | Correction |
-|---|---|
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `fdleak_process_onoff` (0xac01) has a controlled-index OOB write and a controllable 64-bit pointer at `+0x840` (doc §6.38) | The block is a fixed `0x68`-byte struct, insert is guarded by `pid_cnt >= 5`, the vmalloc is static `nr_probes × 10328`; `+0x840` is `current->real_parent`. **No OOB write.** |
 | CVE-2022-22252 `hcfgk_set_cfg` rechecks a stale value and frees the published buffer (§6.29) | There is a **fresh** recheck at `0x5f58`; the failure branch frees the new, never-published buffer; 16/16 ticket lock; 11 variants absent. **Not vulnerable.** |
 | The toybox splice is page-cache only and vanishes on reboot | `/system` is ext4 mounted read-only, not EROFS; the dirty page is written back to the partition. The splice **persisted**. |
@@ -701,7 +701,7 @@ and demonstrated impact. A candidate was not promoted on version numbers; every
 ### 7.1 nftables / x_tables
 
 | Candidate | Finding |
-|---|---|
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | CVE-2022-1015 — nf_tables register OOB | Callers truncate the register index to `u8` **before** validation; post-5.12 helpers absent; no 32-bit wrap. |
 | CVE-2022-1016 — uninitialised `nft_regs` | `nft_do_chain` prologue zeroes the full `0x50`-byte `regs.data`. |
 | **CVE-2021-22555** — x_tables compat pad OOB zero-write | Device `xt_compat_target_from_user` has **no pad `memset` at all** (dead-code eliminated); `pad` only feeds size accounting; user-length `memcpy` fully bounded. Also no 32-bit `CAP_NET_ADMIN` context exists (netd is 64-bit; only five 32-bit binaries, all app-domain). |
@@ -770,8 +770,8 @@ All closed on exact binary code and, where possible, empirical probes:
 - **Binder family (CVE-2019-2215, CVE-2020-0423, CVE-2022-2588)**: tmpref fixes
   present; `binder_release_work` reads `w->type` under the lock; `cls_route` not
   compiled.
-- **CVE-2022-22252** (HWLog zrhung vmalloc read): *re-audited to not
-  vulnerable* — see §4.4. The post-fix ordering (fresh recheck, failure frees
+- **CVE-2022-22252** (HWLog zrhung vmalloc read): _re-audited to not
+  vulnerable_ — see §4.4. The post-fix ordering (fresh recheck, failure frees
   the new buffer, ticket spinlock) is present.
 - **CVE-2022-22253 / -22256** (HWLog memcheck): symbols absent.
 - **CVE-2025-31172/31173** (futex write-permission bypass): HarmonyOS 5.0.0
@@ -806,7 +806,7 @@ adjacent exception-device ioctl space. What the audits found:
   vmalloc, memset, `copy_from_user`, same validation, then the fd-table scan).
   The per-type block is a fixed `0x68`-byte struct with guarded `pid_cnt >= 5`
   insert; the vmalloc is static `nr_probes × 10328`. **No OOB write.**
-  - **F7 (latent):** the `nr_probes ≤ 3` bound is enforced by *data* (the
+  - **F7 (latent):** the `nr_probes ≤ 3` bound is enforced by _data_ (the
     static vmalloc size), not code — a fourth probe slot would create a
     0x2800-byte vmalloc OOB write.
   - **F8 (real capability):** `0xac01/0xac03` accept an arbitrary `tgid`
@@ -1098,9 +1098,9 @@ The only complete arbitrary-write chain identified:
 
 1. The `rb_erase_cached` call in `rt_mutex_adjust_prio_chain` performs a
    constrained 8-byte store `W2`: `*(C) = V`, where `C = (forged
-   __rb_parent_color & ~3) + {8,16}` and `V` is a forged child pointer that must
+__rb_parent_color & ~3) + {8,16}` and `V` is a forged child pointer that must
    be a valid kernel address. With the KASLR slide known, this can aim at a
-   chosen 8-byte-aligned writable kernel VA — but the *value* is limited to
+   chosen 8-byte-aligned writable kernel VA — but the _value_ is limited to
    `(kernel data address)|0..3` or a 2-bit integer.
 2. A concrete data-only chain was found: aim `W2` at **`kern_table[17].data`**
    (the `kernel.core_pattern` write destination; link `0xffffff800b02d870`,
@@ -1206,7 +1206,7 @@ despite active netd logging. The netd cycler route is closed.
 fe80::1 from :: dev tun0 table 1013 proto kernel src fe80::f6d0:e4ba:a09d:fa5d metric 256 pref medium
 ---
 13: tun0: <POINTOPOINT,UP,LOWER_UP> mtu 1500 state UNKNOWN qlen 500
-    inet6 fd00:1234::1/64 scope global 
+    inet6 fd00:1234::1/64 scope global
     inet6 fe80::f6d0:e4ba:a09d:fa5d/64 scope link stable-privacy
 
 # cycle-during-spray.txt (first/last lines)
@@ -1266,7 +1266,7 @@ count was checked with `sort | uniq -c`.
 
 The CVE needs the **freed** net_device to be the one inside `xfrm_dst->u.dst.dev`:
 
-- Route via the tun: the tun *is* in `dst.dev`, but `rt6_ifdown`/route removal
+- Route via the tun: the tun _is_ in `dst.dev`, but `rt6_ifdown`/route removal
   runs at teardown, so the send returns `ENETUNREACH` before reaching
   `xfrm6_fill_dst`.
 - Route via long-lived dummy0: `dst.dev` is dummy0, which is never freed;
@@ -1329,8 +1329,8 @@ An init-domain payload (`initbpfexec.S`, 482 B) that `execve`s
 I/bpfloader( 7309): Property bpf.progs_loaded is set, progs already loaded.
 ```
 
-— i.e. the exec *did* run in `u:r:bpfloader:s0`. That opens the BPF-program-load
-permission the ledger had closed only by *permission* (the verifier itself was
+— i.e. the exec _did_ run in `u:r:bpfloader:s0`. That opens the BPF-program-load
+permission the ledger had closed only by _permission_ (the verifier itself was
 never disproven). But the follow-up tests failed:
 
 - A two-stage `initbpfstage.S` payload (stage 2 checks `"bpfl"` in
@@ -1354,7 +1354,7 @@ every watchdog capture):
 The reason is structural: the shared `libbase` splice executes the stage-2 code
 in **every** process that calls `~LogMessage`, and the property-change
 feedback path re-enters init's patched destructor. Stopping was the right call;
-the init→bpfloader *transition* is proven, but there is no safe way to run a
+the init→bpfloader _transition_ is proven, but there is no safe way to run a
 BPF payload in that domain (no exec of attacker code except `/system/bin/bpfloader`,
 `/system` read-only, and init cannot relabel to an exec type).
 
@@ -1394,7 +1394,7 @@ This was the campaign's most strategically important clarification.
 `research/kernel/boot.img` is exactly 25 MiB. Parsed read-only:
 
 | Region | Value |
-|---|---|
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ANDROID!` v0 header | `kernel_size=17,834,099`, `ramdisk_size=62`, `second_size=0`, `page_size=2048` |
 | Kernel (`0x800`) | gzip → 52,631,564-byte arm64 Image |
 | Ramdisk (`+62 B`) | gzip of a 256-byte cpio containing only `TRAILER!!!` — **empty** (EMUI split-boot; not corruption) |
@@ -1409,7 +1409,7 @@ and a no-boot (`invalidate_on_error=yes`), not an unlock.
 ### 12.2 The trust verdict
 
 | Component / state | Classification | Evidence |
-|---|---|---|
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------- |
 | BootROM (mask ROM, LPMCU) | hardware root of trust | TASZK Hexacon 2022 / BlackHat 2021 |
 | xloader (Kirin 810) | signed **and encrypted**; key only via crypto engine | TASZK Hexacon deck |
 | `fastboot` partition | signed boot-chain component | BAH3-W09 fastboot version string |
@@ -1440,7 +1440,7 @@ From the bootloader-routes research (`research/bootloader/bootloader-routes-2026
    reset. The next-stage base address is not verified on Kirin 810-class
    devices; the xloader is exploited "blindly" (no feedback).
 3. **Kirin-Tool** (v2.4.2) ships the `hisi810` chain (`null → pwn XLOADER
-   @0x22000 → UCE @0x60000000 → FASTBOOT @0x1C000000`); the factory fastboot in
+@0x22000 → UCE @0x60000000 → FASTBOOT @0x1C000000`); the factory fastboot in
    RAM does not enforce the consumer lock; the tool's `Security Tools → Unlock`
    then writes the persistent state; reboot → data wiped, unlocked.
 4. On HarmonyOS-era builds the BootROM USB PHY is often killed by a
@@ -1495,9 +1495,11 @@ The proof was completed in three independent forms:
     dev="mmcblk0p78" ino=452010 scontext=u:r:init:s0
     tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=0
   ```
+
   `shell` holds no `entrypoint` permission on `shell_data_file`, so the
   transition does not take effect; the exec stays in the requesting `init`
   context, which has no `execute` permission on `shell_data_file`.
+
 - **init relabel / memfd / setcon closed:** init may relabel only to eight
   targets (`base_typeattr_475`, `debugfs_type`, …), none an executable type;
   `shell_data_file` is explicitly excluded from its `relabelfrom` set; the
@@ -1511,7 +1513,7 @@ maximum-permission native environment achievable without a true chroot.
 ### 13.2 The native Debian build
 
 | Component | Result |
-|---|---|
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Rootfs | Debian 12 bookworm arm64 at `/data/local/tmp/debian`, 209 → 221 packages installed |
 | Launcher | `/data/local/tmp/deb.sh` (sets `LD_PRELOAD`, `APT_CONFIG`, `TMPDIR`, `PATH`, `HOME`) |
 | Loader wrappers | `debbin` (535 wrappers originally) invoke ELFs via `ld-linux-aarch64.so.1 --library-path …` |
@@ -1618,7 +1620,7 @@ rtt min/avg/max/mdev = 3.614/7.218/10.822/3.604 ms
 - **Droidspaces / SideSystem** (namespace-container runtimes; NixOS + Hyprland
   side-by-side with Android): require a namespace-enabled GKI or at least a
   kernel built with `CONFIG_NAMESPACES` (our config has `# CONFIG_NAMESPACES is
-  not set`, `# CONFIG_USER_NS is not set`). A custom kernel would require
+not set`, `# CONFIG_USER_NS is not set`). A custom kernel would require
   flashing; bootloader is locked. Not usable on 4.14 without a hardware unlock.
 - **A 5.x kernel**: no official OTA exists for this device; a custom kernel
   cannot be flashed while the bootloader is locked; thus any Shroot/5.10/GKI
@@ -1633,7 +1635,7 @@ rtt min/avg/max/mdev = 3.614/7.218/10.822/3.604 ms
 ### 14.1 Disposition ledger (summary)
 
 | Category | Verdict |
-|---|---|
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Kernel R/W | **Not achieved.** All reachable code paths closed: x_tables, nftables, Mali (9), Dirty Pipe, binder, keys, ALSA, RFCOMM, kTLS, BPF verifier (permission wall), HWLog, vendor ioctl, plus modern GhostLock/TCP/XFRM. |
 | Bootloader unlock | **Not achieved**; cryptographically enforced (RDLOCK/AVB/TEE); hardware BootROM route documented, not attempted. |
 | Highest-value runtime results | GhostLock read-side UAF proven at runtime (forged waiter consumed, panic at `rt_mutex_adjust_prio_chain+0x160`); TCP UAF reachability (D1+D2) proven; XFRM teardown lever built; KASLR slide leak from printk ring; init→bpfloader transition proven. |
@@ -1720,7 +1722,7 @@ the 2026-11-02 TEE-probe status words written to `misc` scratch offsets
 ## Appendix A — Evidence map
 
 | Area | Primary artifacts |
-|---|---|
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Main candidate ledger & closures | `research/engagement-final-summary.md`; `research/kernel-rw-candidates-20261110.md` (§1–§6.68) |
 | Retractions & corrections | `research/engagement-final-summary.md` §4; `research/ab04-get-cfg-deep-audit.md`; `research/fdleak-collect-report-audit.md`; `research/cve-2022-22252-set-reaudit.md` |
 | Anti-audit campaign (15 docs) | `research/hilogd-binary-audit.md`, `hilogd-powerlogd-audit.md`, `hcfgk-full-family-audit.md`, `logserver-adjacent-audit.md`, `faultlogger-ontransact-dataflow.md`, `hiview-parser-audit.md`, `logtask-filter-trace.md`, `dubaid-memfd-audit.md`, `system-app-delivery-audit.md`, `xcollie-get-stack-audit.md`, `selinux-bypass-audit.md` |
@@ -1776,7 +1778,7 @@ Note line 14163 is the entire file-permission set for `shell` on
 `shell_data_file`: it contains `create`, `unlink`, `rename` and `write`, but
 **not `link`** — the single missing permission that made `dpkg`'s
 `link("status", "status-old")` fail and required `linkshim`/`debian-shim`.
-Line 14164 is the *only* `execute` grant on that label (to `shell` alone).
+Line 14164 is the _only_ `execute` grant on that label (to `shell` alone).
 
 ### B.3 Logserver-child probe markers (`research/evidence/lmkwp-20261116/NOTES.md` §3a)
 
@@ -1793,7 +1795,7 @@ The notes read this as: `ab08 = -14` (the logserver fall-through), `ab03-install
 (config id 5 `"1,4294967295,4294967070,0,0"` accepted in this very child),
 `exfil1/2 = 31248` (the capture-stream write size) — every middle stage works;
 the pressure step was the only stop. This is how the `lmkwp` read primitive was
-shown to be reachable *only* from that domain, and why it cannot supply
+shown to be reachable _only_ from that domain, and why it cannot supply
 GhostLock's missing `W`.
 
 The systemic-log read from a shell domain is denied:
@@ -1812,20 +1814,19 @@ lmkwp disabled ,exit` messages — the full capture is
 
 ```json
 {
-  "architecture" : "aarch64",
-  "format" : 1,
-  "helpers" : 
-  {
-    "bootstrap" : "libshroot_guest_bootstrap.so",
-    "image" : "libshroot_guest_image.so",
-    "run" : "libshroot_guest_run.so",
-    "service" : "libshroot_guest_service.so",
-    "supervisor" : "libshroot_guest_supervisor.so"
+  "architecture": "aarch64",
+  "format": 1,
+  "helpers": {
+    "bootstrap": "libshroot_guest_bootstrap.so",
+    "image": "libshroot_guest_image.so",
+    "run": "libshroot_guest_run.so",
+    "service": "libshroot_guest_service.so",
+    "supervisor": "libshroot_guest_supervisor.so"
   },
-  "minimumKernel" : "5.15",
-  "system" : "Android",
-  "testHooks" : false,
-  "version" : "1.0.0"
+  "minimumKernel": "5.15",
+  "system": "Android",
+  "testHooks": false,
+  "version": "1.0.0"
 }
 ```
 
@@ -1895,7 +1896,7 @@ in the patcher report).
 ## Appendix C — Abbreviations and symbols
 
 | Term | Meaning in this report |
-|---|---|
+| ----------------- | ---------------------------------------------------------------------------------------- |
 | AVB | Android Verified Boot (here 1.1; bootloader verifies boot/vbmeta pre-kernel) |
 | BTF | BPF Type Format (absent from this kernel image) |
 | CFI | Control-Flow Integrity (LLVM CFI, non-permissive on this build) |
@@ -1919,4 +1920,4 @@ in the patcher report).
 
 ---
 
-*Report date: 2026-11-29 (latest artifact `research/evidence/lsprivilege-20261129/FINDINGS.md`). Research workspace: 338 commits, 2026-11-11 → 2026-11-29. No kernel R/W and no bootloader unlock were obtained; the device remained locked and recovered from every probe. Personal identifiers redacted as noted at the top.*
+_Report date: 2026-11-29 (latest artifact `research/evidence/lsprivilege-20261129/FINDINGS.md`). Research workspace: 338 commits, 2026-11-11 → 2026-11-29. No kernel R/W and no bootloader unlock were obtained; the device remained locked and recovered from every probe. Personal identifiers redacted as noted at the top._
