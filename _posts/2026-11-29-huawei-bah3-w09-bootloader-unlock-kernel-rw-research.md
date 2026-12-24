@@ -45,17 +45,17 @@ offsets, hash values) are retained.
 
 ### Document control
 
-| Field | Value |
+| Field                    | Value                                                                                                                                                                                                                                                             |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Document type | Technical report — hardware/software security assessment |
-| Report date | 2026-11-29 (matches the newest research artifact) |
-| Version | 1.0 |
-| Target | HUAWEI MatePad 10.4 `BAH3-W09` (Kirin 810 "orlando") |
-| Software baseline | Android 10 / EMUI 12, kernel `4.14.116` built 2024-05-28, AVB 1.1, bootloader locked, SELinux enforcing |
-| Scope | Black-box/white-box analysis of bootloader unlock and kernel R/W routes; delivery-chain development; post-exploitation environment |
+| Document type            | Technical report — hardware/software security assessment                                                                                                                                                                                                          |
+| Report date              | 2026-11-29 (matches the newest research artifact)                                                                                                                                                                                                                 |
+| Version                  | 1.0                                                                                                                                                                                                                                                               |
+| Target                   | HUAWEI MatePad 10.4 `BAH3-W09` (Kirin 810 "orlando")                                                                                                                                                                                                              |
+| Software baseline        | Android 10 / EMUI 12, kernel `4.14.116` built 2024-05-28, AVB 1.1, bootloader locked, SELinux enforcing                                                                                                                                                           |
+| Scope                    | Black-box/white-box analysis of bootloader unlock and kernel R/W routes; delivery-chain development; post-exploitation environment                                                                                                                                |
 | Approval/safety envelope | No `boot`/`vbmeta`/`hhee`/`teeos`/`secure_storage` writes in the campaign; the only pre-campaign exceptions are the documented, backed-up 2026-11-01 plaintext NV/oeminfo experiments and two small scratch status writes to `misc`; device recoverable by reboot |
-| Primary source baseline | Research workspace commit `3368a58`; 338 commits (2026-11-11 → 2026-11-29); 140 research documents; 86 evidence directories; 7,641 tracked files |
-| Result | Kernel R/W **not achieved**; bootloader **still locked**; detailed positive and negative findings below |
+| Primary source baseline  | Research workspace commit `3368a58`; 338 commits (2026-11-11 → 2026-11-29); 140 research documents; 86 evidence directories; 7,641 tracked files                                                                                                                  |
+| Result                   | Kernel R/W **not achieved**; bootloader **still locked**; detailed positive and negative findings below                                                                                                                                                           |
 
 ---
 
@@ -108,17 +108,17 @@ The short version: **the wall held, and the campaign mapped every brick.**
 
 ### What was proven vs. what was not
 
-| Claim | Status | Evidence anchor |
+| Claim                                                                            | Status                        | Evidence anchor                                         |
 | -------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------- |
-| DirtyFrag page-cache write gives code execution in `init`/`netd`/`system_server` | **Demonstrated** | `research/engagement-final-summary.md` §2.2, §6.1 |
-| Persistent uid-0 shell (`u:r:shell:s0`, uid 0, all caps in `CapEff`) | **Demonstrated** | live sessions; `device-facts.txt` |
-| Kernel read/write primitive | **Not achieved** | ledger §3; summary §6.1 |
-| Bootloader unlock | **Not achieved** | `evidence/unlock-report-20261101.md` |
-| TCP UAF reachability (D1+D2) | **Demonstrated**, no exploit | `research/cve-reachability-20261118.md` |
-| GhostLock read-side UAF (forged waiter consumption) | **Demonstrated**, no write | `research/analysis/ghostlock-20261118/*` |
-| XFRM device-lifetime UAF | **Built & run; no trigger** | `research/evidence/xfrm-*-20261119/20/*` |
-| Kernel R/W is needed for unlock | **No** — unlock is pre-kernel | `research/analysis/bootloader-trust-20261119/REPORT.md` |
-| Native Debian userspace with apt + SSH | **Demonstrated** | `research/evidence/debian-native-20261119/README.md` |
+| DirtyFrag page-cache write gives code execution in `init`/`netd`/`system_server` | **Demonstrated**              | `research/engagement-final-summary.md` §2.2, §6.1       |
+| Persistent uid-0 shell (`u:r:shell:s0`, uid 0, all caps in `CapEff`)             | **Demonstrated**              | live sessions; `device-facts.txt`                       |
+| Kernel read/write primitive                                                      | **Not achieved**              | ledger §3; summary §6.1                                 |
+| Bootloader unlock                                                                | **Not achieved**              | `evidence/unlock-report-20261101.md`                    |
+| TCP UAF reachability (D1+D2)                                                     | **Demonstrated**, no exploit  | `research/cve-reachability-20261118.md`                 |
+| GhostLock read-side UAF (forged waiter consumption)                              | **Demonstrated**, no write    | `research/analysis/ghostlock-20261118/*`                |
+| XFRM device-lifetime UAF                                                         | **Built & run; no trigger**   | `research/evidence/xfrm-*-20261119/20/*`                |
+| Kernel R/W is needed for unlock                                                  | **No** — unlock is pre-kernel | `research/analysis/bootloader-trust-20261119/REPORT.md` |
+| Native Debian userspace with apt + SSH                                           | **Demonstrated**              | `research/evidence/debian-native-20261119/README.md`    |
 
 ---
 
@@ -128,44 +128,44 @@ The short version: **the wall held, and the campaign mapped every brick.**
 
 **Hardware / firmware**
 
-| Item | Value |
+| Item                   | Value                                                                                 |
 | ---------------------- | ------------------------------------------------------------------------------------- |
-| Model | HUAWEI MatePad 10.4, `BAH3-W09`, product name `BAH3-W09NM` |
-| SoC / board | Kirin 810 (`ro.board.platform=orlando`, `androidboot.hardware=kirin810`) |
-| OS | Android 10, EMUI (`EmotionUI_12.0.0`), display build `BAH3-W09 2.0.0.280(C636E1R1P1)` |
-| Android security patch | `2020-11-01` |
-| Kernel | `Linux 4.14.116 #1 SMP PREEMPT Tue May 28 19:17:51 CST 2024 aarch64` |
-| KASLR | `CONFIG_RANDOMIZE_BASE=y` (KASLR slide per boot) |
-| Compiler | Android clang 9.0.3 (LTO + CFI) |
+| Model                  | HUAWEI MatePad 10.4, `BAH3-W09`, product name `BAH3-W09NM`                            |
+| SoC / board            | Kirin 810 (`ro.board.platform=orlando`, `androidboot.hardware=kirin810`)              |
+| OS                     | Android 10, EMUI (`EmotionUI_12.0.0`), display build `BAH3-W09 2.0.0.280(C636E1R1P1)` |
+| Android security patch | `2020-11-01`                                                                          |
+| Kernel                 | `Linux 4.14.116 #1 SMP PREEMPT Tue May 28 19:17:51 CST 2024 aarch64`                  |
+| KASLR                  | `CONFIG_RANDOMIZE_BASE=y` (KASLR slide per boot)                                      |
+| Compiler               | Android clang 9.0.3 (LTO + CFI)                                                       |
 
 **Lock / verified boot state**
 
-| Property / command line | Value |
+| Property / command line           | Value                                                   |
 | --------------------------------- | ------------------------------------------------------- |
-| `ro.boot.vbmeta.device_state` | `locked` |
-| `ro.boot.verifiedbootstate` | `green` |
-| `ro.boot.veritymode` | `enforcing` |
-| `ro.boot.selinux` | `enforcing` |
-| `ro.boot.flash.locked` | `1` |
-| `ro.boot.vbmeta.avb_version` | `1.1` |
-| `ro.oem_unlock_supported` | `1` (capability flag only) |
-| `sys.oem_unlock_allowed` | `0` |
-| `bootlock` / `userlock` (cmdline) | `locked` / `locked` |
-| `efuse_status` (cmdline) | `0` |
-| `ro.boot.bootreason` | `kernel_panic,null` / `abnormal` after recovery reboots |
+| `ro.boot.vbmeta.device_state`     | `locked`                                                |
+| `ro.boot.verifiedbootstate`       | `green`                                                 |
+| `ro.boot.veritymode`              | `enforcing`                                             |
+| `ro.boot.selinux`                 | `enforcing`                                             |
+| `ro.boot.flash.locked`            | `1`                                                     |
+| `ro.boot.vbmeta.avb_version`      | `1.1`                                                   |
+| `ro.oem_unlock_supported`         | `1` (capability flag only)                              |
+| `sys.oem_unlock_allowed`          | `0`                                                     |
+| `bootlock` / `userlock` (cmdline) | `locked` / `locked`                                     |
+| `efuse_status` (cmdline)          | `0`                                                     |
+| `ro.boot.bootreason`              | `kernel_panic,null` / `abnormal` after recovery reboots |
 
 **Partitions of interest**
 
-| by-name | device | size | role in the trust chain |
+| by-name          | device       | size    | role in the trust chain                      |
 | ---------------- | ------------ | ------- | -------------------------------------------- |
-| `frp` | `mmcblk0p1` | 512 KiB | factory reset protection |
-| `oeminfo` | `mmcblk0p10` | 96 MiB | plaintext records + RDLOCK signature storage |
-| `secure_storage` | `mmcblk0p11` | 32 MiB | TEE-sealed blobs (not plaintext keys) |
-| `misc` | `mmcblk0p24` | 2 MiB | `bootonce-bootloader` BCB only |
-| `hhee` | `mmcblk0p35` | 4 MiB | encrypted/compressed HHEE hypervisor |
-| `teeos` | `mmcblk0p42` | 8 MiB | encrypted TEE OS |
-| `boot` | `mmcblk0p48` | 25 MiB | `ANDROID!` boot image + appended AVB |
-| `vbmeta` | `mmcblk0p68` | 4 MiB | top-level AVB0 metadata |
+| `frp`            | `mmcblk0p1`  | 512 KiB | factory reset protection                     |
+| `oeminfo`        | `mmcblk0p10` | 96 MiB  | plaintext records + RDLOCK signature storage |
+| `secure_storage` | `mmcblk0p11` | 32 MiB  | TEE-sealed blobs (not plaintext keys)        |
+| `misc`           | `mmcblk0p24` | 2 MiB   | `bootonce-bootloader` BCB only               |
+| `hhee`           | `mmcblk0p35` | 4 MiB   | encrypted/compressed HHEE hypervisor         |
+| `teeos`          | `mmcblk0p42` | 8 MiB   | encrypted TEE OS                             |
+| `boot`           | `mmcblk0p48` | 25 MiB  | `ANDROID!` boot image + appended AVB         |
+| `vbmeta`         | `mmcblk0p68` | 4 MiB   | top-level AVB0 metadata                      |
 
 **Relevant kernel configuration** (`research/kernel/config.gz`)
 
@@ -308,22 +308,22 @@ prog_run)))`, `:17460`).
 
 Commit count by date (from `git log --date=short`):
 
-| Date | Commits | Milestone |
+| Date       | Commits | Milestone                                                                                            |
 | ---------- | ------: | ---------------------------------------------------------------------------------------------------- |
-| 2026-11-01 | — | First bootloader-unlock attempts (NV/oeminfo/fastbootd/TEE); unchanged lock |
-| 2026-11-02 | — | TEE/SELinux reachability write-up; "no runtime policy change" proof |
-| 2026-11-11 | 2 | Workspace seeded; initial CVE-2021-22555 **"Stage B PASSED — GO"** hypothesis (later disproved) |
-| 2026-11-12 | 8 | Symbol/CFI evidence stage; early probes |
-| 2026-11-13 | 56 | Root chain + CVE triage sprint; DirtyFrag delivery |
-| 2026-11-15 | 41 | Kernel candidate closures (Mali, x_tables, nft, etc.) |
-| 2026-11-16 | 95 | Consolidation: _Engagement final summary_ (128 commits at that point) |
-| 2026-11-17 | 27 | TCP/UAF thread; libbase/hiview work |
-| 2026-11-18 | 79 | TCP UAF G3 D1/D2; GhostLock oracle; XFRM design; policy audits |
-| 2026-11-19 | 18 | GhostLock oracle positive + write-feasibility; strategy shift to vendor/bootloader; native Debian v1 |
-| 2026-11-20 | 9 | XFRM arrangement tests; init-domain syscall probes; init→bpfloader transition |
-| 2026-11-21 | 1 | Shroot evaluation |
-| 2026-11-22 | 1 | Init-domain chroot attempt (denied at exec) |
-| 2026-11-29 | 1 | LSPrivilege evaluation (confirms GhostLock, requires 5.x/6.x) |
+| 2026-11-01 |       — | First bootloader-unlock attempts (NV/oeminfo/fastbootd/TEE); unchanged lock                          |
+| 2026-11-02 |       — | TEE/SELinux reachability write-up; "no runtime policy change" proof                                  |
+| 2026-11-11 |       2 | Workspace seeded; initial CVE-2021-22555 **"Stage B PASSED — GO"** hypothesis (later disproved)      |
+| 2026-11-12 |       8 | Symbol/CFI evidence stage; early probes                                                              |
+| 2026-11-13 |      56 | Root chain + CVE triage sprint; DirtyFrag delivery                                                   |
+| 2026-11-15 |      41 | Kernel candidate closures (Mali, x_tables, nft, etc.)                                                |
+| 2026-11-16 |      95 | Consolidation: _Engagement final summary_ (128 commits at that point)                                |
+| 2026-11-17 |      27 | TCP/UAF thread; libbase/hiview work                                                                  |
+| 2026-11-18 |      79 | TCP UAF G3 D1/D2; GhostLock oracle; XFRM design; policy audits                                       |
+| 2026-11-19 |      18 | GhostLock oracle positive + write-feasibility; strategy shift to vendor/bootloader; native Debian v1 |
+| 2026-11-20 |       9 | XFRM arrangement tests; init-domain syscall probes; init→bpfloader transition                        |
+| 2026-11-21 |       1 | Shroot evaluation                                                                                    |
+| 2026-11-22 |       1 | Init-domain chroot attempt (denied at exec)                                                          |
+| 2026-11-29 |       1 | LSPrivilege evaluation (confirms GhostLock, requires 5.x/6.x)                                        |
 
 The short-lived early hypothesis deserves a note: an initial subtree checked
 `SET_REPLACE` compatibility and appeared to confirm CVE-2021-22555, but the
@@ -445,16 +445,16 @@ there is none_). It produced ~11,000 lines across 15 documents (including the
 `cve-2022-22252-set-reaudit.md`). Its most important output was not only new
 negatives but the **retraction of headline claims**:
 
-| Claim | Correction |
+| Claim                                                                                                                      | Correction                                                                                                                                                                     |
 | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `fdleak_process_onoff` (0xac01) has a controlled-index OOB write and a controllable 64-bit pointer at `+0x840` (doc §6.38) | The block is a fixed `0x68`-byte struct, insert is guarded by `pid_cnt >= 5`, the vmalloc is static `nr_probes × 10328`; `+0x840` is `current->real_parent`. **No OOB write.** |
-| CVE-2022-22252 `hcfgk_set_cfg` rechecks a stale value and frees the published buffer (§6.29) | There is a **fresh** recheck at `0x5f58`; the failure branch frees the new, never-published buffer; 16/16 ticket lock; 11 variants absent. **Not vulnerable.** |
-| The toybox splice is page-cache only and vanishes on reboot | `/system` is ext4 mounted read-only, not EROFS; the dirty page is written back to the partition. The splice **persisted**. |
-| `cbc_write` blobs land at entry+16 | Stage-3 blobs land at the **entry**; the +16 is libbase-only. |
-| "netd dies in `openat`" | Report/device fd confusion artifact; the real wall is the per-command SELinux xperm. |
-| "id 0 → `-22`" | Probe artifact: the value sent was `0x5366fefa`, producing index 51050 and the 600-entry bound. The id filter is not enforced. |
-| "config-driven `__access_remote_vm` cross-process reader" | It unwinds the **current** task's user frame pointer; `__access_remote_vm` does no ptrace check there. |
-| "toybox applets are available" | With the toybox entry-splice in place, every toybox applet segfaults; "empty report" conclusions were toybox blindness. |
+| CVE-2022-22252 `hcfgk_set_cfg` rechecks a stale value and frees the published buffer (§6.29)                               | There is a **fresh** recheck at `0x5f58`; the failure branch frees the new, never-published buffer; 16/16 ticket lock; 11 variants absent. **Not vulnerable.**                 |
+| The toybox splice is page-cache only and vanishes on reboot                                                                | `/system` is ext4 mounted read-only, not EROFS; the dirty page is written back to the partition. The splice **persisted**.                                                     |
+| `cbc_write` blobs land at entry+16                                                                                         | Stage-3 blobs land at the **entry**; the +16 is libbase-only.                                                                                                                  |
+| "netd dies in `openat`"                                                                                                    | Report/device fd confusion artifact; the real wall is the per-command SELinux xperm.                                                                                           |
+| "id 0 → `-22`"                                                                                                             | Probe artifact: the value sent was `0x5366fefa`, producing index 51050 and the 600-entry bound. The id filter is not enforced.                                                 |
+| "config-driven `__access_remote_vm` cross-process reader"                                                                  | It unwinds the **current** task's user frame pointer; `__access_remote_vm` does no ptrace check there.                                                                         |
+| "toybox applets are available"                                                                                             | With the toybox entry-splice in place, every toybox applet segfaults; "empty report" conclusions were toybox blindness.                                                        |
 
 The report keeps the retractions prominently; they are part of the evidence,
 not an embarrassment.
@@ -700,13 +700,13 @@ and demonstrated impact. A candidate was not promoted on version numbers; every
 
 ### 7.1 nftables / x_tables
 
-| Candidate | Finding |
+| Candidate                                                 | Finding                                                                                                                                                                                                                                                                     |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CVE-2022-1015 — nf_tables register OOB | Callers truncate the register index to `u8` **before** validation; post-5.12 helpers absent; no 32-bit wrap. |
-| CVE-2022-1016 — uninitialised `nft_regs` | `nft_do_chain` prologue zeroes the full `0x50`-byte `regs.data`. |
-| **CVE-2021-22555** — x_tables compat pad OOB zero-write | Device `xt_compat_target_from_user` has **no pad `memset` at all** (dead-code eliminated); `pad` only feeds size accounting; user-length `memcpy` fully bounded. Also no 32-bit `CAP_NET_ADMIN` context exists (netd is 64-bit; only five 32-bit binaries, all app-domain). |
-| CVE-2023-35001 — nft_byteorder OOB | Device codegen uses the correct 2-byte stride; not vulnerable. |
-| CVE-2023-32233 and the post-2022 nft set-lifecycle family | **No nft set types are compiled at all** (`nf_tables_set_types` empty; no `NFT_SET_HASH/RBTREE/BITMAP`). Structurally unreachable. |
+| CVE-2022-1015 — nf_tables register OOB                    | Callers truncate the register index to `u8` **before** validation; post-5.12 helpers absent; no 32-bit wrap.                                                                                                                                                                |
+| CVE-2022-1016 — uninitialised `nft_regs`                  | `nft_do_chain` prologue zeroes the full `0x50`-byte `regs.data`.                                                                                                                                                                                                            |
+| **CVE-2021-22555** — x_tables compat pad OOB zero-write   | Device `xt_compat_target_from_user` has **no pad `memset` at all** (dead-code eliminated); `pad` only feeds size accounting; user-length `memcpy` fully bounded. Also no 32-bit `CAP_NET_ADMIN` context exists (netd is 64-bit; only five 32-bit binaries, all app-domain). |
+| CVE-2023-35001 — nft_byteorder OOB                        | Device codegen uses the correct 2-byte stride; not vulnerable.                                                                                                                                                                                                              |
+| CVE-2023-32233 and the post-2022 nft set-lifecycle family | **No nft set types are compiled at all** (`nf_tables_set_types` empty; no `NFT_SET_HASH/RBTREE/BITMAP`). Structurally unreachable.                                                                                                                                          |
 
 **The exact-image evidence for CVE-2021-22555**, quoted from the committed
 ground-truth note `research/evidence/stage-c-probe-20261112/README-cve-22555-analysis.txt`:
@@ -1393,13 +1393,13 @@ This was the campaign's most strategically important clarification.
 
 `research/kernel/boot.img` is exactly 25 MiB. Parsed read-only:
 
-| Region | Value |
+| Region                    | Value                                                                                                                                        |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ANDROID!` v0 header | `kernel_size=17,834,099`, `ramdisk_size=62`, `second_size=0`, `page_size=2048` |
-| Kernel (`0x800`) | gzip → 52,631,564-byte arm64 Image |
-| Ramdisk (`+62 B`) | gzip of a 256-byte cpio containing only `TRAILER!!!` — **empty** (EMUI split-boot; not corruption) |
-| Trailing vendor container | Huawei header `d7b7ab1e` + segments; full **520,160-byte DTB** (`d00dfeed`, compat `hilicion,orlando`) at `+0x80` |
-| Appended AVB | **`AVB0`** vbmeta block at absolute offset `0x125e000` (avbtool 1.1.0) + `AVBf` footer (`original_size=0x0125e000`, `metadata_size=0x125e0`) |
+| `ANDROID!` v0 header      | `kernel_size=17,834,099`, `ramdisk_size=62`, `second_size=0`, `page_size=2048`                                                               |
+| Kernel (`0x800`)          | gzip → 52,631,564-byte arm64 Image                                                                                                           |
+| Ramdisk (`+62 B`)         | gzip of a 256-byte cpio containing only `TRAILER!!!` — **empty** (EMUI split-boot; not corruption)                                           |
+| Trailing vendor container | Huawei header `d7b7ab1e` + segments; full **520,160-byte DTB** (`d00dfeed`, compat `hilicion,orlando`) at `+0x80`                            |
+| Appended AVB              | **`AVB0`** vbmeta block at absolute offset `0x125e000` (avbtool 1.1.0) + `AVBf` footer (`original_size=0x0125e000`, `metadata_size=0x125e0`) |
 
 No `HASH`/`KCMD`/`CHAIN` magic; this is Huawei's custom vbmeta layout: an
 RSA-signed block over boot. **The boot partition verifies pre-kernel with
@@ -1408,17 +1408,17 @@ and a no-boot (`invalidate_on_error=yes`), not an unlock.
 
 ### 12.2 The trust verdict
 
-| Component / state | Classification | Evidence |
+| Component / state                               | Classification                                                                            | Evidence                                          |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| BootROM (mask ROM, LPMCU) | hardware root of trust | TASZK Hexacon 2022 / BlackHat 2021 |
-| xloader (Kirin 810) | signed **and encrypted**; key only via crypto engine | TASZK Hexacon deck |
-| `fastboot` partition | signed boot-chain component | BAH3-W09 fastboot version string |
-| `boot` / `vbmeta` (appended AVB0) | RSA-signed by Huawei, verified pre-kernel | §12.1 |
+| BootROM (mask ROM, LPMCU)                       | hardware root of trust                                                                    | TASZK Hexacon 2022 / BlackHat 2021                |
+| xloader (Kirin 810)                             | signed **and encrypted**; key only via crypto engine                                      | TASZK Hexacon deck                                |
+| `fastboot` partition                            | signed boot-chain component                                                               | BAH3-W09 fastboot version string                  |
+| `boot` / `vbmeta` (appended AVB0)               | RSA-signed by Huawei, verified pre-kernel                                                 | §12.1                                             |
 | **RDLOCK** (the unlock decision on Android 10+) | **RSA-signed record** verified against Huawei public key in OEMINFO; not a plaintext flag | Wall-of-shame, paid tools needing the private key |
-| `oeminfo` plaintext `fblock`/`userlock` | plaintext look-alikes; writes persisted, no unlock | our 2026-11-01 experiments |
-| `secure_storage` | ext4 store of TEE-sealed blobs (`ef d1 48 fd 7b 9a 7d 82…`) | partition read |
-| `misc` | `bootonce-bootloader` BCB only, not an unlock token | partition map |
-| `hhee` / `teeos` | encrypted hypervisor / TEE OS | entropy analysis |
+| `oeminfo` plaintext `fblock`/`userlock`         | plaintext look-alikes; writes persisted, no unlock                                        | our 2026-11-01 experiments                        |
+| `secure_storage`                                | ext4 store of TEE-sealed blobs (`ef d1 48 fd 7b 9a 7d 82…`)                               | partition read                                    |
+| `misc`                                          | `bootonce-bootloader` BCB only, not an unlock token                                       | partition map                                     |
+| `hhee` / `teeos`                                | encrypted hypervisor / TEE OS                                                             | entropy analysis                                  |
 
 **Conclusion (confidence ≈0.85):** the unlock boundary requires either a Huawei-signed
 RDLOCK credential or a BootROM/TEE/bootloader exploit. **Arbitrary kernel R/W
@@ -1512,18 +1512,18 @@ maximum-permission native environment achievable without a true chroot.
 
 ### 13.2 The native Debian build
 
-| Component | Result |
+| Component       | Result                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rootfs | Debian 12 bookworm arm64 at `/data/local/tmp/debian`, 209 → 221 packages installed |
-| Launcher | `/data/local/tmp/deb.sh` (sets `LD_PRELOAD`, `APT_CONFIG`, `TMPDIR`, `PATH`, `HOME`) |
-| Loader wrappers | `debbin` (535 wrappers originally) invoke ELFs via `ld-linux-aarch64.so.1 --library-path …` |
-| Unified shim | `debian-shim.so` (LD_PRELOAD), symbol versions `GLIBC_2.17/2.28/2.33`; covers path redirection for `/etc /usr /var /run /lib /bin /sbin`, `stat`/`statx`/`fstatat`, `link`/`linkat` emulated as copy (SELinux denies `link` on `shell_data_file`, which breaks `dpkg`'s `status-old` backup), synthetic passwd/group, `set*id`/`get*id`, `execve` re-routing, `chroot` no-op, and `chmod`/`chown` on `/dev/pts/*` for the PTY |
-| dpkg | `dpkg-wrap` sets `DPKG_ADMINDIR`, `DPKG_ROOT`, `PATH`, invokes with `--root=$D --force-not-root --force-script-chrootless --no-debsig` |
-| apt | config pins `Dir::dpkg::{cputable,tupletable,triplettable}`, all `Dir::Etc/State/Cache/Bin`, a `Dir::Etc::parts` placeholder to avoid the `dpkg-preconfigure` hook, and injects the host proxy; `apt-get update` and install of `sl`, `htop`, `tree`, `wget`, `jq`, `nodejs` verified |
-| Networking | host `proxy.py` (HTTP + HTTPS CONNECT) bound to the host tailnet address `<host-tailnet-ip>:3129`; apt wrappers inject `Acquire::http::Proxy`; Tailscale Android app (v1.104.4) gives the device `tun0` at `<device-tailnet-ip>` and includes the shell in the VPN route |
-| SSH | Dropbear 2022.83 on port 40442 (port 22 unavailable: `shell` lacks `net_bind_service`; port 40328 earlier) with pubkey-only auth and a `debssh-shell` login wrapper; host `~/.ssh/config` alias `bah3-w09`; interactive PTY fixed by neutralizing `chmod`/`chown` on `/dev/pts/*` |
-| Developer tools | Node.js 18.20.4, Claude Code 2.1.328, OpenAI Codex 0.170.0, opencode 1.19.6, Tailscale CLI 1.104.7 installed as standalone arm64 binaries; `HTTP(S)_PROXY` env exported in the login shell (otherwise `EAI_AGAIN` in Claude Code) |
-| Limits (honest) | Not a chroot: absolute paths are redirected by the shim; session `/tmp` is Android's root; `/usr/bin/...` may show odd errors for `statx`-bypassing tools; the shim has no `link`/socket-file support; a real Dropbear daemon also needs socket/PTY workarounds |
+| Rootfs          | Debian 12 bookworm arm64 at `/data/local/tmp/debian`, 209 → 221 packages installed                                                                                                                                                                                                                                                                                                                                            |
+| Launcher        | `/data/local/tmp/deb.sh` (sets `LD_PRELOAD`, `APT_CONFIG`, `TMPDIR`, `PATH`, `HOME`)                                                                                                                                                                                                                                                                                                                                          |
+| Loader wrappers | `debbin` (535 wrappers originally) invoke ELFs via `ld-linux-aarch64.so.1 --library-path …`                                                                                                                                                                                                                                                                                                                                   |
+| Unified shim    | `debian-shim.so` (LD_PRELOAD), symbol versions `GLIBC_2.17/2.28/2.33`; covers path redirection for `/etc /usr /var /run /lib /bin /sbin`, `stat`/`statx`/`fstatat`, `link`/`linkat` emulated as copy (SELinux denies `link` on `shell_data_file`, which breaks `dpkg`'s `status-old` backup), synthetic passwd/group, `set*id`/`get*id`, `execve` re-routing, `chroot` no-op, and `chmod`/`chown` on `/dev/pts/*` for the PTY |
+| dpkg            | `dpkg-wrap` sets `DPKG_ADMINDIR`, `DPKG_ROOT`, `PATH`, invokes with `--root=$D --force-not-root --force-script-chrootless --no-debsig`                                                                                                                                                                                                                                                                                        |
+| apt             | config pins `Dir::dpkg::{cputable,tupletable,triplettable}`, all `Dir::Etc/State/Cache/Bin`, a `Dir::Etc::parts` placeholder to avoid the `dpkg-preconfigure` hook, and injects the host proxy; `apt-get update` and install of `sl`, `htop`, `tree`, `wget`, `jq`, `nodejs` verified                                                                                                                                         |
+| Networking      | host `proxy.py` (HTTP + HTTPS CONNECT) bound to the host tailnet address `<host-tailnet-ip>:3129`; apt wrappers inject `Acquire::http::Proxy`; Tailscale Android app (v1.104.4) gives the device `tun0` at `<device-tailnet-ip>` and includes the shell in the VPN route                                                                                                                                                      |
+| SSH             | Dropbear 2022.83 on port 40442 (port 22 unavailable: `shell` lacks `net_bind_service`; port 40328 earlier) with pubkey-only auth and a `debssh-shell` login wrapper; host `~/.ssh/config` alias `bah3-w09`; interactive PTY fixed by neutralizing `chmod`/`chown` on `/dev/pts/*`                                                                                                                                             |
+| Developer tools | Node.js 18.20.4, Claude Code 2.1.328, OpenAI Codex 0.170.0, opencode 1.19.6, Tailscale CLI 1.104.7 installed as standalone arm64 binaries; `HTTP(S)_PROXY` env exported in the login shell (otherwise `EAI_AGAIN` in Claude Code)                                                                                                                                                                                             |
+| Limits (honest) | Not a chroot: absolute paths are redirected by the shim; session `/tmp` is Android's root; `/usr/bin/...` may show odd errors for `statx`-bypassing tools; the shim has no `link`/socket-file support; a real Dropbear daemon also needs socket/PTY workarounds                                                                                                                                                               |
 
 **Verification transcript (selected lines from the 2026-11-19 sessions).**
 All commands ran through the Debian login shell (`deb.sh` or
@@ -1634,13 +1634,13 @@ not set`, `# CONFIG_USER_NS is not set`). A custom kernel would require
 
 ### 14.1 Disposition ledger (summary)
 
-| Category | Verdict |
+| Category                      | Verdict                                                                                                                                                                                                                                               |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kernel R/W | **Not achieved.** All reachable code paths closed: x_tables, nftables, Mali (9), Dirty Pipe, binder, keys, ALSA, RFCOMM, kTLS, BPF verifier (permission wall), HWLog, vendor ioctl, plus modern GhostLock/TCP/XFRM. |
-| Bootloader unlock | **Not achieved**; cryptographically enforced (RDLOCK/AVB/TEE); hardware BootROM route documented, not attempted. |
+| Kernel R/W                    | **Not achieved.** All reachable code paths closed: x_tables, nftables, Mali (9), Dirty Pipe, binder, keys, ALSA, RFCOMM, kTLS, BPF verifier (permission wall), HWLog, vendor ioctl, plus modern GhostLock/TCP/XFRM.                                   |
+| Bootloader unlock             | **Not achieved**; cryptographically enforced (RDLOCK/AVB/TEE); hardware BootROM route documented, not attempted.                                                                                                                                      |
 | Highest-value runtime results | GhostLock read-side UAF proven at runtime (forged waiter consumed, panic at `rt_mutex_adjust_prio_chain+0x160`); TCP UAF reachability (D1+D2) proven; XFRM teardown lever built; KASLR slide leak from printk ring; init→bpfloader transition proven. |
-| Highest-value static results | 36-ledger closures with binary ground truth; 3 major retractions; F8 cross-process ASLR oracle, F7/F1/F3/F5/F6 latent bugs, weak-quoting builders, `0xae05`; SELinux policy extraction and "no domain has both" proofs. |
-| Post-exploitation environment | Native Debian 12 userspace (no proot/chroot) with apt, SSH over Tailnet, developer CLIs; verified end to end. |
+| Highest-value static results  | 36-ledger closures with binary ground truth; 3 major retractions; F8 cross-process ASLR oracle, F7/F1/F3/F5/F6 latent bugs, weak-quoting builders, `0xae05`; SELinux policy extraction and "no domain has both" proofs.                               |
+| Post-exploitation environment | Native Debian 12 userspace (no proot/chroot) with apt, SSH over Tailnet, developer CLIs; verified end to end.                                                                                                                                         |
 
 ### 14.2 What stays open / where a future ROM or exploit would land
 
@@ -1721,21 +1721,21 @@ the 2026-11-02 TEE-probe status words written to `misc` scratch offsets
 
 ## Appendix A — Evidence map
 
-| Area | Primary artifacts |
+| Area                             | Primary artifacts                                                                                                                                                                                                                                                                                                                        |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Main candidate ledger & closures | `research/engagement-final-summary.md`; `research/kernel-rw-candidates-20261110.md` (§1–§6.68) |
-| Retractions & corrections | `research/engagement-final-summary.md` §4; `research/ab04-get-cfg-deep-audit.md`; `research/fdleak-collect-report-audit.md`; `research/cve-2022-22252-set-reaudit.md` |
-| Anti-audit campaign (15 docs) | `research/hilogd-binary-audit.md`, `hilogd-powerlogd-audit.md`, `hcfgk-full-family-audit.md`, `logserver-adjacent-audit.md`, `faultlogger-ontransact-dataflow.md`, `hiview-parser-audit.md`, `logtask-filter-trace.md`, `dubaid-memfd-audit.md`, `system-app-delivery-audit.md`, `xcollie-get-stack-audit.md`, `selinux-bypass-audit.md` |
-| DirtyFrag / root chain | `research/hiview-splice-playbook.md`; `research/findings.md`; `research/exploit/README.md`; `evidence/unlock-report-20261101.md`; `scripts/get-root.sh`; `exploit/racer.c`, `exploit/dflibbase.c`, `exploit/initpayload*.S` |
-| Bootloader/TEE architecture | `research/analysis/bootloader-trust-20261119/REPORT.md`; `research/bootloader/bootloader-routes-20261110.md`; `research/bootloader/taszk-hexacon2022-kirin.pdf`; `research/artifacts/device-facts.txt` |
-| TCP UAF | `research/cve-reachability-20261118.md`; `research/analysis/tcp-g4-review-20261118/REPORT.md` + `ALLOC-GRAPH.md`; `research/evidence/d2-rr11-20261118T194050Z/` |
-| GhostLock | `research/analysis/ghostlock-20261118/` (FINDINGS, GEOMETRY, RUNTIME-CONDITIONS, WRITE-FEASIBILITY, WRITE-TARGET, LEAK routes); `research/evidence/ghostlock-*`, `mapped-lock-run-*`, `waiter-readback-*`, `x24-fault-*` |
-| XFRM | `research/cve-2026-xfrm-applicability.md`; `research/analysis/xfrm-reconcile-20261118/`; `research/evidence/xfrm-*-20261119/` and `...-20261120/`; `exploit/xfrmoracle/` |
-| KASLR / read oracles | `research/analysis/kaslr-leak-20261119/LEAK-SURFACE.md`; `research/evidence/lmkwp-20261116/`; `research/iowp-oob-decode.md`; `research/write-hunt-campaign-20261116.md` |
-| Init/BTF/BPF probes | `research/evidence/init-syscall-probe-20261120/FINDINGS.md`; `research/evidence/bpfloader-transition-20261120/FINDINGS.md`; `research/evidence/chroot-init-20261122/FINDINGS.md` |
-| Native Debian | `research/evidence/debian-native-20261119/README.md`; `research/evidence/debian-native-20261119/apt-config/*`, `.../ssh/*`; `scripts/debian-net.sh`, `scripts/debian-ssh.sh` |
-| Runtime evaluations | `research/evidence/shroot-20261121/FINDINGS.md`; `research/evidence/lsprivilege-20261129/FINDINGS.md` |
-| Device facts/policy | `research/artifacts/device-facts.txt`; `research/policy/plat_sepolicy.cil`, `vendor_sepolicy.cil`, `plat_pub_versioned.cil`; `research/kernel/config.gz`, `cmdline.txt` |
+| Main candidate ledger & closures | `research/engagement-final-summary.md`; `research/kernel-rw-candidates-20261110.md` (§1–§6.68)                                                                                                                                                                                                                                           |
+| Retractions & corrections        | `research/engagement-final-summary.md` §4; `research/ab04-get-cfg-deep-audit.md`; `research/fdleak-collect-report-audit.md`; `research/cve-2022-22252-set-reaudit.md`                                                                                                                                                                    |
+| Anti-audit campaign (15 docs)    | `research/hilogd-binary-audit.md`, `hilogd-powerlogd-audit.md`, `hcfgk-full-family-audit.md`, `logserver-adjacent-audit.md`, `faultlogger-ontransact-dataflow.md`, `hiview-parser-audit.md`, `logtask-filter-trace.md`, `dubaid-memfd-audit.md`, `system-app-delivery-audit.md`, `xcollie-get-stack-audit.md`, `selinux-bypass-audit.md` |
+| DirtyFrag / root chain           | `research/hiview-splice-playbook.md`; `research/findings.md`; `research/exploit/README.md`; `evidence/unlock-report-20261101.md`; `scripts/get-root.sh`; `exploit/racer.c`, `exploit/dflibbase.c`, `exploit/initpayload*.S`                                                                                                              |
+| Bootloader/TEE architecture      | `research/analysis/bootloader-trust-20261119/REPORT.md`; `research/bootloader/bootloader-routes-20261110.md`; `research/bootloader/taszk-hexacon2022-kirin.pdf`; `research/artifacts/device-facts.txt`                                                                                                                                   |
+| TCP UAF                          | `research/cve-reachability-20261118.md`; `research/analysis/tcp-g4-review-20261118/REPORT.md` + `ALLOC-GRAPH.md`; `research/evidence/d2-rr11-20261118T194050Z/`                                                                                                                                                                          |
+| GhostLock                        | `research/analysis/ghostlock-20261118/` (FINDINGS, GEOMETRY, RUNTIME-CONDITIONS, WRITE-FEASIBILITY, WRITE-TARGET, LEAK routes); `research/evidence/ghostlock-*`, `mapped-lock-run-*`, `waiter-readback-*`, `x24-fault-*`                                                                                                                 |
+| XFRM                             | `research/cve-2026-xfrm-applicability.md`; `research/analysis/xfrm-reconcile-20261118/`; `research/evidence/xfrm-*-20261119/` and `...-20261120/`; `exploit/xfrmoracle/`                                                                                                                                                                 |
+| KASLR / read oracles             | `research/analysis/kaslr-leak-20261119/LEAK-SURFACE.md`; `research/evidence/lmkwp-20261116/`; `research/iowp-oob-decode.md`; `research/write-hunt-campaign-20261116.md`                                                                                                                                                                  |
+| Init/BTF/BPF probes              | `research/evidence/init-syscall-probe-20261120/FINDINGS.md`; `research/evidence/bpfloader-transition-20261120/FINDINGS.md`; `research/evidence/chroot-init-20261122/FINDINGS.md`                                                                                                                                                         |
+| Native Debian                    | `research/evidence/debian-native-20261119/README.md`; `research/evidence/debian-native-20261119/apt-config/*`, `.../ssh/*`; `scripts/debian-net.sh`, `scripts/debian-ssh.sh`                                                                                                                                                             |
+| Runtime evaluations              | `research/evidence/shroot-20261121/FINDINGS.md`; `research/evidence/lsprivilege-20261129/FINDINGS.md`                                                                                                                                                                                                                                    |
+| Device facts/policy              | `research/artifacts/device-facts.txt`; `research/policy/plat_sepolicy.cil`, `vendor_sepolicy.cil`, `plat_pub_versioned.cil`; `research/kernel/config.gz`, `cmdline.txt`                                                                                                                                                                  |
 
 ---
 
@@ -1895,28 +1895,28 @@ in the patcher report).
 
 ## Appendix C — Abbreviations and symbols
 
-| Term | Meaning in this report |
+| Term              | Meaning in this report                                                                   |
 | ----------------- | ---------------------------------------------------------------------------------------- |
-| AVB | Android Verified Boot (here 1.1; bootloader verifies boot/vbmeta pre-kernel) |
-| BTF | BPF Type Format (absent from this kernel image) |
-| CFI | Control-Flow Integrity (LLVM CFI, non-permissive on this build) |
-| D1 / D2 | TCP UAF reachability gates: raw-capable fire / `ireq_opt` populated (RR echo) |
-| DirtyFrag | The xfrm-ESP page-cache write class, **CVE-2026-43284** |
-| EDEADLK / EAGAIN | `-35` / `-11`; `CMP_REQUEUE_PI` returns `-EDEADLK` on every run here |
-| ENODEV | `-19`, the XFRM stale-device oracle errno |
-| F1/F3/F5/F6/F7/F8 | HWLog/zrhung latent findings or oracle cells (§7.4, §14) |
-| G3 / G4 | TCP CVE evidence gates (reachability demonstrated / exploitability verdict) |
-| HHEE | Huawei hypervisor (EL2 execution environment) |
-| HKIP | Huawei Kernel Integrity Protection (hypervisor-backed memory/CFI policy) |
-| KASLR | Kernel address-space layout randomisation |
-| OOB | Out-of-bounds |
-| PAN | ARM64 Privileged Access Never (kernel cannot access user mappings without uaccess) |
-| PRMEM | HKIP-protected read-only / write-many memory (e.g. `hkip_uid_root_bits`, `selinux_pool`) |
-| RDLOCK | Huawei RSA-signed unlock credential verified pre-kernel |
-| TEE | Trusted Execution Environment (`teeos`; iTrustee client stack `tc_ns_client`) |
-| UAF | Use-after-free |
-| VpnService | Android's VPN API; its tun `RTM_NEWLINK`/`RTM_DELLINK` is the XFRM teardown lever |
-| XFRM | Linux IPsec transform framework |
+| AVB               | Android Verified Boot (here 1.1; bootloader verifies boot/vbmeta pre-kernel)             |
+| BTF               | BPF Type Format (absent from this kernel image)                                          |
+| CFI               | Control-Flow Integrity (LLVM CFI, non-permissive on this build)                          |
+| D1 / D2           | TCP UAF reachability gates: raw-capable fire / `ireq_opt` populated (RR echo)            |
+| DirtyFrag         | The xfrm-ESP page-cache write class, **CVE-2026-43284**                                  |
+| EDEADLK / EAGAIN  | `-35` / `-11`; `CMP_REQUEUE_PI` returns `-EDEADLK` on every run here                     |
+| ENODEV            | `-19`, the XFRM stale-device oracle errno                                                |
+| F1/F3/F5/F6/F7/F8 | HWLog/zrhung latent findings or oracle cells (§7.4, §14)                                 |
+| G3 / G4           | TCP CVE evidence gates (reachability demonstrated / exploitability verdict)              |
+| HHEE              | Huawei hypervisor (EL2 execution environment)                                            |
+| HKIP              | Huawei Kernel Integrity Protection (hypervisor-backed memory/CFI policy)                 |
+| KASLR             | Kernel address-space layout randomisation                                                |
+| OOB               | Out-of-bounds                                                                            |
+| PAN               | ARM64 Privileged Access Never (kernel cannot access user mappings without uaccess)       |
+| PRMEM             | HKIP-protected read-only / write-many memory (e.g. `hkip_uid_root_bits`, `selinux_pool`) |
+| RDLOCK            | Huawei RSA-signed unlock credential verified pre-kernel                                  |
+| TEE               | Trusted Execution Environment (`teeos`; iTrustee client stack `tc_ns_client`)            |
+| UAF               | Use-after-free                                                                           |
+| VpnService        | Android's VPN API; its tun `RTM_NEWLINK`/`RTM_DELLINK` is the XFRM teardown lever        |
+| XFRM              | Linux IPsec transform framework                                                          |
 
 ---
 
