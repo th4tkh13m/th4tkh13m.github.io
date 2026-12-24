@@ -30,7 +30,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-a-post-with-plotly-js",
+        },{id: "post-the-wall-held-a-technical-report-on-bootloader-unlock-and-kernel-r-w-research-for-a-locked-huawei-kirin-810",
+        
+          title: "The Wall Held — A Technical Report on Bootloader-Unlock and Kernel R/W Research...",
+        
+        description: "A detailed field report from 338 commits of research on a Huawei BAH3-W09 (Kirin 810) tablet: DirtyFrag code execution, 36 closed kernel/policy candidates, runtime GhostLock/TCP/XFRM probes, the pre-kernel bootloader trust boundary, and a native Debian userspace.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/huawei-bah3-w09-bootloader-unlock-kernel-rw-research/";
+          
+        },
+      },{id: "post-a-post-with-plotly-js",
         
           title: "a post with plotly.js",
         
