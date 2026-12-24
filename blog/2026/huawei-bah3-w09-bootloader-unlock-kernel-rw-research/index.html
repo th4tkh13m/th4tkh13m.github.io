@@ -185,7 +185,7 @@ lock @ waiter+0x38 = 0xfffffffca0e1bee0 = 0x0000000000230a90 (from dump)
 fe80::1 from :: dev tun0 table 1013 proto kernel src fe80::f6d0:e4ba:a09d:fa5d metric 256 pref medium
 ---
 13: tun0: &lt;POINTOPOINT,UP,LOWER_UP&gt; mtu 1500 state UNKNOWN qlen 500
-    inet6 fd00:1234::1/64 scope global 
+    inet6 fd00:1234::1/64 scope global
     inet6 fe80::f6d0:e4ba:a09d:fa5d/64 scope link stable-privacy
 
 # cycle-during-spray.txt (first/last lines)
@@ -328,20 +328,19 @@ ab08 -14 | ab06 0 | ab03-install 0
 </code></pre></div></div> <p>The notes read this as: <code class="language-plaintext highlighter-rouge">ab08 = -14</code> (the logserver fall-through), <code class="language-plaintext highlighter-rouge">ab03-install = 0</code> (config id 5 <code class="language-plaintext highlighter-rouge">"1,4294967295,4294967070,0,0"</code> accepted in this very child), <code class="language-plaintext highlighter-rouge">exfil1/2 = 31248</code> (the capture-stream write size) — every middle stage works; the pressure step was the only stop. This is how the <code class="language-plaintext highlighter-rouge">lmkwp</code> read primitive was shown to be reachable <em>only</em> from that domain, and why it cannot supply GhostLock’s missing <code class="language-plaintext highlighter-rouge">W</code>.</p> <p>The systemic-log read from a shell domain is denied:</p> <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ /data/local/tmp/kmg        # syslog(SYSLOG_ACTION_READ_ALL) from u:r:shell:s0
 rc -13                       # SELinux denies syslog_read to shell
 </code></pre></div></div> <p>and the ring is exactly 1 MiB (<code class="language-plaintext highlighter-rouge">SYSLOG_ACTION_SIZE_BUFFER</code> = 1048576; a <code class="language-plaintext highlighter-rouge">READ_ALL</code> of 1,048,558 B produced 9,426 lines from 207 <code class="language-plaintext highlighter-rouge">lmkwp: report: lmkwp disabled ,exit</code> messages — the full capture is <code class="language-plaintext highlighter-rouge">research/evidence/lmkwp-20261116/marker23-kmsg-1MiB-ring.bin</code>).</p> <h3 id="b4-shroot-runtime-metadata-from-the-evaluated-deb">B.4 Shroot runtime metadata (from the evaluated <code class="language-plaintext highlighter-rouge">.deb</code>)</h3> <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
-  </span><span class="nl">"architecture"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"aarch64"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"format"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"helpers"</span><span class="w"> </span><span class="p">:</span><span class="w"> 
-  </span><span class="p">{</span><span class="w">
-    </span><span class="nl">"bootstrap"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"libshroot_guest_bootstrap.so"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"image"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"libshroot_guest_image.so"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"run"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"libshroot_guest_run.so"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"service"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"libshroot_guest_service.so"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"supervisor"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"libshroot_guest_supervisor.so"</span><span class="w">
+  </span><span class="nl">"architecture"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aarch64"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"helpers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"bootstrap"</span><span class="p">:</span><span class="w"> </span><span class="s2">"libshroot_guest_bootstrap.so"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"libshroot_guest_image.so"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"run"</span><span class="p">:</span><span class="w"> </span><span class="s2">"libshroot_guest_run.so"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"service"</span><span class="p">:</span><span class="w"> </span><span class="s2">"libshroot_guest_service.so"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"supervisor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"libshroot_guest_supervisor.so"</span><span class="w">
   </span><span class="p">},</span><span class="w">
-  </span><span class="nl">"minimumKernel"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"5.15"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"system"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Android"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"testHooks"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"version"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="w">
+  </span><span class="nl">"minimumKernel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5.15"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Android"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"testHooks"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div></div> <p>Observed commands:</p> <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ shroot --version
 1.0.0
