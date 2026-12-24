@@ -21,10 +21,10 @@ announcements:
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
   limit: 5 # leave blank to include all the news in the `_news` folder
 
-# latest_posts:
-#   enabled: true
-#   scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-#   limit: 3 # leave blank to include all the blog posts
+latest_posts:
+  enabled: true
+  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
+  limit: 3 # leave blank to include all the blog posts
 ---
 
 Hello! I'm Khiem, a Ph.D. student in Data Science at NJIT. My research focuses on Artificial Intelligence, particularly in the areas of Large Language Models (LLMs), Reinforcement Learning, and their applications in software engineering and security. I am passionate about exploring the capabilities and limitations of AI systems, and I am dedicated to advancing the field through innovative research and collaboration.
